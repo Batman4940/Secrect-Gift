@@ -267,13 +267,23 @@ button{
 const yesBtn = document.getElementById("yesBtn");
 const noBtn = document.getElementById("noBtn");
 
+let scale = 1;
+
 function openPopup(id){
   document.querySelectorAll(".popup").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
 
-yesBtn.onclick = () => openPopup("mainPopup");
-noBtn.onclick = () => alert("Are you sureee? 😭");
+/* YES BUTTON OPENS POPUP */
+yesBtn.onclick = () => {
+  openPopup("mainPopup");
+};
+
+/* NO BUTTON MAKES YES GROW */
+noBtn.onclick = () => {
+  scale = Math.min(scale * 1.25 + 0.1, 6);
+  yesBtn.style.transform = `scale(${scale})`;
+};
 </script>
 
 </body>
