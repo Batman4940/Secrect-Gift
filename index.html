@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Valentine?</title>
+<title>Happy Birthday! 🎂</title>
 
 <style>
 :root{
@@ -30,7 +30,7 @@ body{
   overflow:hidden;
 }
 
-/* Flower bokeh */
+/* Floating Bokeh Background */
 body::before{
   content:"";
   position:fixed;
@@ -47,6 +47,7 @@ body::before{
   to{transform:translateY(-40px)}
 }
 
+/* Main Card */
 .card{
   width:min(520px,92vw);
   padding:34px 28px;
@@ -55,12 +56,14 @@ body::before{
   backdrop-filter:blur(12px);
   box-shadow:var(--shadow);
   text-align:center;
+  z-index: 10;
+  transition: opacity 0.5s ease;
 }
 
 .title{font-size:28px;margin-bottom:10px}
-.subtitle{opacity:.85;font-size:14px;margin-bottom:25px}
+.subtitle{opacity:.85;font-size:16px;margin-bottom:25px}
 
-.buttons{display:flex;justify-content:center;gap:14px}
+.buttons{display:flex;justify-content:center;gap:14px; align-items: center;}
 
 button{
   border:0;
@@ -72,7 +75,7 @@ button{
   box-shadow:0 10px 25px rgba(0,0,0,.15);
 }
 
-#yesBtn{
+#nextBtn{
   background:linear-gradient(135deg,#ff2d86,#ff6fb1);
   color:white;
 }
@@ -117,28 +120,6 @@ button{
 
 .popup h2{font-size:30px;margin-bottom:20px}
 
-/* Gifts */
-.gifts{
-  display:flex;
-  justify-content:center;
-  gap:20px;
-  margin-top:20px;
-  flex-wrap:wrap;
-}
-
-.gift-card{
-  background:#ffffff80;
-  padding:20px;
-  border-radius:20px;
-  width:150px;
-  cursor:pointer;
-  transition:.3s;
-}
-.gift-card:hover{
-  transform:scale(1.05);
-  background:white;
-}
-
 /* Medieval letter */
 .medieval{
   background:#efe6d0;
@@ -147,17 +128,9 @@ button{
   font-family:"Georgia", serif;
   font-style:italic;
   line-height:1.6;
+  font-size: 18px;
   box-shadow:inset 0 0 20px rgba(0,0,0,.1);
-}
-
-/* Hug */
-.hug{
-  font-size:80px;
-  animation:pulse 1.5s infinite;
-}
-@keyframes pulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.1)}
+  color: #2c1a0e;
 }
 
 .back-btn{
@@ -166,124 +139,327 @@ button{
   color:white;
 }
 
-.ss-btn{
-  margin-top:12px;
-  background:white;
-  color:var(--accent);
-  border:2px solid var(--accent);
+/* CAKE CONTAINER & ANIMATIONS */
+#cakeSection {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  cursor: pointer;
+  transform: scale(0.9);
 }
 
-.aesthetic-note{
-  font-size:18px;
-  margin:20px 0;
-  opacity:.9;
+.cake-wrapper {
+  position: relative;
+  height: 400px;
+  width: 320px;
+}
+
+.cake-wrapper * {
+  position: absolute;
+  margin: auto;
+  left: 0;
+  right: 0;
+}
+
+.layer-1 {
+  background-color: #367bd0;
+  height: 7.5em;
+  width: 21.87em;
+  top: -7.5em;
+  background-size: 1.56em 9.37em;
+  background-position: 0 -1.25em;
+  background-image: radial-gradient(circle at 0.78em 1em, #f5f5f5 1.25em, transparent 1.3em);
+  animation: fall-1 4s forwards;
+}
+@keyframes fall-1 {
+  0% { transform: translateY(-20em); }
+  100% { transform: translateY(35.62em); }
+}
+.layer-1:before {
+  content: "";
+  position: absolute;
+  height: 1.25em;
+  width: 100%;
+  background-color: #f54597;
+  bottom: 0;
+}
+.layer-1:after {
+  content: "";
+  position: absolute;
+  height: 0.75em;
+  width: 0.75em;
+  background-color: #9a152b;
+  border-radius: 50%;
+  top: 2.81em;
+  left: 1.87em;
+  box-shadow: 3.12em 1.56em #f1663e, 5.31em -1em #f5e671, 9.37em 2.4em #9a152b,
+    12.5em -1.56em #f1663e, 14.68em 0 #f5e671, 18.75em 1.56em #9a152b;
+}
+
+.layer-2 {
+  height: 7.5em;
+  width: 15.62em;
+  background-color: #ff99b9;
+  top: -7.5em;
+  background-image: repeating-linear-gradient(90deg, transparent 0, transparent 3.12em, #ff4a83 3.12em, #ff4a83 6.25em);
+  animation: fall-2 4s forwards;
+}
+@keyframes fall-2 {
+  0% { transform: translateY(-20em); }
+  100% { transform: translateY(28.12em); }
+}
+
+.layer-3 {
+  background-color: #9a202f;
+  height: 7.5em;
+  width: 9.37em;
+  top: -7.5em;
+  background-size: 1.56em 9.37em;
+  background-position: 0 -1.25em;
+  background-image: radial-gradient(circle at 0.78em 1em, #ffee8d 1.25em, transparent 1.3em);
+  animation: fall-3 4s forwards;
+}
+@keyframes fall-3 {
+  0% { transform: translateY(-20em); }
+  100% { transform: translateY(20.62em); }
+}
+.layer-3:before {
+  position: absolute;
+  content: "";
+  height: 0.93em;
+  width: 100%;
+  top: 3.12em;
+  background-color: #ffee8d;
+}
+.layer-3:after {
+  position: absolute;
+  content: "";
+  background-color: #f54597;
+  height: 1.25em;
+  width: 1.25em;
+  border-radius: 50%;
+  top: -1.25em;
+  left: 0.37em;
+  box-shadow: 1.87em 0 #f54597, 3.75em 0 #f54597, 5.62em 0 #f54597, 7.5em 0 #f54597;
+}
+
+.candle {
+  height: 3.12em;
+  width: 0.75em;
+  background-color: #3aa2cf;
+  top: -3.12em;
+  border-radius: 0.12em 0.12em 0 0;
+  animation: fall-4 4s forwards;
+}
+@keyframes fall-4 {
+  0% { transform: translateY(-20em); }
+  100% { transform: translateY(13.12em); }
+}
+
+.candle:before {
+  position: absolute;
+  content: "";
+  background-color: #f1af3f;
+  height: 1.25em;
+  width: 1.25em;
+  margin: -0.25em;
+  border-radius: 50% 50% 50% 0;
+  top: -1.3em;
+  transform: rotate(135deg);
+  animation: flame 2s infinite;
+}
+@keyframes flame {
+  50% { transform: scale(0.8) rotate(135deg); }
+}
+
+/* Hide flame when blown out */
+.candle.blown:before {
+  display: none;
+}
+
+.aesthetic-note {
+  font-size: 20px;
+  font-weight: bold;
+  margin-top: 30px;
+  background: var(--card);
+  padding: 15px 25px;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  animation: pulse 2s infinite;
+  text-align: center;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
 }
 </style>
 </head>
 <body>
 
-<main class="card">
-  <h1 class="title">Will you be my Valentine? 💖</h1>
-  <p class="subtitle">No pressure. Just vibes.</p>
+<main class="card" id="mainCard">
+  <h1 class="title" id="cardTitle">Are you ready to go? ✨</h1>
+  <p class="subtitle" id="cardSub">A special surprise awaits...</p>
   <div class="buttons">
-    <button id="yesBtn">Yes</button>
+    <button id="nextBtn">Next</button>
     <button id="noBtn">No</button>
   </div>
 </main>
 
-<!-- Main Popup -->
-<div class="popup" id="mainPopup">
-  <div class="popup-content">
-    <h2>Happy Valentine’s Day 💍</h2>
-    <p>Every second with you feels magical ✨</p>
-    <button onclick="openPopup('giftPopup')" class="back-btn">See My Gifts 🎁</button>
+<div id="cakeSection" onclick="blowCandle(true)">
+  <div class="cake-wrapper">
+    <div class="candle" id="candleFlame"></div>
+    <div class="layer-1"></div>
+    <div class="layer-2"></div>
+    <div class="layer-3"></div>
   </div>
+  <div class="aesthetic-note" id="instructionNote">Loading surprise...</div>
 </div>
 
-<!-- Gifts Popup -->
-<div class="popup" id="giftPopup">
-  <div class="popup-content">
-    <h2>Something for You 💖</h2>
-    <div class="gifts">
-      <div class="gift-card" onclick="openPopup('letterPopup')">📜<br>Love Letter</div>
-      <div class="gift-card" onclick="openPopup('hugPopup')">🤗<br>Hug</div>
-      <div class="gift-card" onclick="openPopup('flowerPopup')">🌸<br>Flowers</div>
-    </div>
-
-    <button onclick="openPopup('mainPopup')" class="back-btn">← Back</button>
-    <button onclick="openPopup('ssPopup')" class="ss-btn">Send a SS 📸</button>
-  </div>
-</div>
-
-<!-- Letter -->
 <div class="popup" id="letterPopup">
   <div class="popup-content">
-    <h2>A Letter For You 🥺</h2>
+    <h2>Happy Birthday 🎉</h2>
     <div class="medieval">
-      My Dearest Love,<br><br>
-      Thou art the poetry my heart recites in silence,
-      the warmth that embraces my weary soul.
-      In thy smile, I find kingdoms,
-      and in thy love, eternity itself.<br><br>
-      Forever thine ❤️
+     To my dearest best friend 🐱💙,<br><br>
+
+      On this day, the world was blessed with someone truly rare.
+      Not just a friend, but a soul that brings light wherever it goes.<br><br>
+
+      You’ve been there in ways no one else has,
+      through laughs, chaos, random moments, and everything in between.
+      And honestly, life would be so much more boring without you 😭<br><br>
+
+      I hope this year gives you everything you deserve —
+      happiness, success, peace, and moments that make you feel proud of yourself.<br><br>
+
+      Stay the same amazing, chaotic, funny person you are 🐱✨<br><br>
+
+      Forever your friend 🤝💙
     </div>
-    <button onclick="openPopup('giftPopup')" class="back-btn">← Back</button>
-  </div>
-</div>
-
-<!-- Hug -->
-<div class="popup" id="hugPopup">
-  <div class="popup-content">
-    <h2>Come Here 🥺</h2>
-    <div class="hug">🤗💕</div>
-    <p>Sending you the warmest hug ever.</p>
-    <button onclick="openPopup('giftPopup')" class="back-btn">← Back</button>
-  </div>
-</div>
-
-<!-- Flowers -->
-<div class="popup" id="flowerPopup">
-  <div class="popup-content">
-    <h2>For You 🌸</h2>
-    <div style="font-size:70px">🌷🌹🌺🌸🌼</div>
-    <p>These bloom only for you.</p>
-    <button onclick="openPopup('giftPopup')" class="back-btn">← Back</button>
-  </div>
-</div>
-
-<!-- Screenshot Popup -->
-<div class="popup" id="ssPopup">
-  <div class="popup-content">
-    <h2>Proof Required 😌</h2>
-    <div class="aesthetic-note">
-      Send me a screenshot so I know you said yes 💕<br>
-      I’ll be waitinggg 🥺
-    </div>
-    <button onclick="openPopup('giftPopup')" class="back-btn">← Back</button>
+    <button onclick="goBackToCake()" class="back-btn">← Back to Cake</button>
   </div>
 </div>
 
 <script>
-const yesBtn = document.getElementById("yesBtn");
-const noBtn = document.getElementById("noBtn");
+// --- UI Flow Logic ---
+const questions = [
+  { title: "Are you ready to go? ✨", sub: "A special surprise awaits..." },
+  { title: "It's an RDR2 spoiler 👀", sub: "(just kidding lol 🐱)" },
+  { title: "Are you sure???? 🤨", sub: "There's no going back after this..." }
+];
 
+let currentStep = 0;
 let scale = 1;
 
-function openPopup(id){
-  document.querySelectorAll(".popup").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
+const cardTitle = document.getElementById("cardTitle");
+const cardSub = document.getElementById("cardSub");
+const nextBtn = document.getElementById("nextBtn");
+const noBtn = document.getElementById("noBtn");
+const mainCard = document.getElementById("mainCard");
+const cakeSection = document.getElementById("cakeSection");
+const candleFlame = document.getElementById("candleFlame");
+const instructionNote = document.getElementById("instructionNote");
+const letterPopup = document.getElementById("letterPopup");
+
+nextBtn.onclick = () => {
+  currentStep++;
+  
+  if (currentStep < questions.length) {
+    cardTitle.innerText = questions[currentStep].title;
+    cardSub.innerText = questions[currentStep].sub;
+    scale = 1;
+    nextBtn.style.transform = `scale(${scale})`;
+  } else {
+    // Reveal Cake & Start Mic Detection
+    mainCard.style.display = "none";
+    cakeSection.style.display = "flex";
+    initMicrophone();
+  }
+};
+
+noBtn.onclick = () => {
+  scale = Math.min(scale * 1.3 + 0.1, 8); 
+  nextBtn.style.transform = `scale(${scale})`;
+};
+
+// --- Web Audio API (Blow Detection) ---
+let audioContext;
+let analyser;
+let microphone;
+let isBlown = false;
+let micEnabled = false;
+
+async function initMicrophone() {
+  try {
+    // Request microphone access
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioContext.createAnalyser();
+    microphone = audioContext.createMediaStreamSource(stream);
+    
+    microphone.connect(analyser);
+    analyser.fftSize = 256;
+    
+    micEnabled = true;
+    instructionNote.innerText = "Blow into your mic or click to blow the candle 💨🎂";
+    checkAudioLevel();
+    
+  } catch (err) {
+    console.warn("Mic access denied or unavailable. Fallback to click.", err);
+    instructionNote.innerText = "Click the cake to blow the candle 💨🎂";
+  }
 }
 
-/* YES BUTTON OPENS POPUP */
-yesBtn.onclick = () => {
-  openPopup("mainPopup");
-};
+function checkAudioLevel() {
+  if (isBlown || !micEnabled) return;
+  
+  requestAnimationFrame(checkAudioLevel);
+  
+  const bufferLength = analyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+  analyser.getByteFrequencyData(dataArray);
+  
+  let sum = 0;
+  for (let i = 0; i < bufferLength; i++) {
+    sum += dataArray[i];
+  }
+  let averageVolume = sum / bufferLength;
+  
+  // Volume threshold (Adjustable: 50-80 usually detects a sharp breath/blow)
+  if (averageVolume > 70) {
+    blowCandle(false);
+  }
+}
 
-/* NO BUTTON MAKES YES GROW */
-noBtn.onclick = () => {
-  scale = Math.min(scale * 1.25 + 0.1, 6);
-  yesBtn.style.transform = `scale(${scale})`;
-};
+// --- Interaction Logic ---
+function blowCandle(isClick) {
+  if (isBlown) return;
+  isBlown = true;
+  
+  // Hide the CSS flame
+  candleFlame.classList.add("blown");
+  
+  // Wait half a second, then show the letter
+  setTimeout(() => {
+    letterPopup.classList.add("active");
+  }, 600);
+}
+
+function goBackToCake() {
+  // Hide the letter
+  letterPopup.classList.remove("active");
+  
+  // Relight the candle so they can do it again!
+  setTimeout(() => {
+    candleFlame.classList.remove("blown");
+    isBlown = false;
+    // Restart audio checking if they gave mic permission
+    if (micEnabled) checkAudioLevel();
+  }, 400); // Wait for the popup transition to clear
+}
 </script>
 
 </body>
